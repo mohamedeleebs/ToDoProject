@@ -1,0 +1,120 @@
+<div class="page">
+    <header class="topbar">
+      <div>
+        <h1>Kanban Board</h1>
+        <p>Project #{{ projectId }}</p>
+      </div>
+  
+      <button class="ghost" (click)="back()">Back</button>
+    </header>
+  
+    <section class="card form-card">
+      <h2>{{ editingId ? 'Edit Task' : 'Create Task' }}</h2>
+  
+      <form [formGroup]="form" (ngSubmit)="saveTask()">
+        <div class="grid">
+          <div>
+            <label>Title</label>
+            <input type="text" formControlName="title" placeholder="Build login page" />
+          </div>
+  
+          <div>
+            <label>Description</label>
+            <input type="text" formControlName="description" placeholder="Optional description" />
+          </div>
+        </div>
+  
+        <div class="actions">
+          <button type="submit">{{ saving ? 'Saving...' : (editingId ? 'Update Task' : 'Add Task') }}</button>
+          <button type="button" class="ghost" (click)="startCreate()">Clear</button>
+        </div>
+      </form>
+  
+      <div class="error" *ngIf="error">{{ error }}</div>
+    </section>
+  
+    <div *ngIf="loading" class="empty">Loading tasks...</div>
+  
+    <section class="board" *ngIf="!loading">
+      <div class="column">
+        <h3>To Do</h3>
+        <div
+        class="dropzone"
+        cdkDropList
+        [cdkDropListData]="todoTasks"
+        [cdkDropListConnectedTo]="['inProgressList', 'doneList']"
+        id="todoList"
+        (cdkDropListDropped)="drop($event, TaskStatus.ToDo)"
+      >
+          <article class="task" *ngFor="let task of todoTasks" cdkDrag [cdkDragData]="task">
+            <div class="task-head">
+              <strong>{{ task.title }}</strong>
+              <span>{{ statusLabel(task.status) }}</span>
+            </div>
+            <p>{{ task.description || 'No description' }}</p>
+  
+            <div class="row-actions">
+              <button class="link" (click)="editTask(task)">Edit</button>
+              <button class="danger" (click)="deleteTask(task.id)">Delete</button>
+            </div>
+          </article>
+  
+          <div class="empty-column" *ngIf="todoTasks.length === 0">No tasks</div>
+        </div>
+      </div>
+  
+      <div class="column">
+        <h3>In Progress</h3>
+        <div
+        class="dropzone"
+        cdkDropList
+        [cdkDropListData]="inProgressTasks"
+        [cdkDropListConnectedTo]="['todoList', 'doneList']"
+        id="inProgressList"
+        (cdkDropListDropped)="drop($event, TaskStatus.InProgress)"
+      >
+          <article class="task" *ngFor="let task of inProgressTasks" cdkDrag [cdkDragData]="task">
+            <div class="task-head">
+              <strong>{{ task.title }}</strong>
+              <span>{{ statusLabel(task.status) }}</span>
+            </div>
+            <p>{{ task.description || 'No description' }}</p>
+  
+            <div class="row-actions">
+              <button class="link" (click)="editTask(task)">Edit</button>
+              <button class="danger" (click)="deleteTask(task.id)">Delete</button>
+            </div>
+          </article>
+  
+          <div class="empty-column" *ngIf="inProgressTasks.length === 0">No tasks</div>
+        </div>
+      </div>
+  
+      <div class="column">
+        <h3>Done</h3>
+        <div
+        class="dropzone"
+        cdkDropList
+        [cdkDropListData]="doneTasks"
+        [cdkDropListConnectedTo]="['todoList', 'inProgressList']"
+        id="doneList"
+        (cdkDropListDropped)="drop($event, TaskStatus.Done)"
+      >
+          <article class="task" *ngFor="let task of doneTasks" cdkDrag [cdkDragData]="task">
+            <div class="task-head">
+              <strong>{{ task.title }}</strong>
+              <span>{{ statusLabel(task.status) }}</span>
+            </div>
+            <p>{{ task.description || 'No description' }}</p>
+  
+            <div class="row-actions">
+              <button class="link" (click)="editTask(task)">Edit</button>
+              <button class="danger" (click)="deleteTask(task.id)">Delete</button>
+            </div>
+          </article>
+  
+          <div class="empty-column" *ngIf="doneTasks.length === 0">No tasks</div>
+        </div>
+      </div>
+    </section>
+  </div>
