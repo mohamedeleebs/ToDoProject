@@ -1,0 +1,67 @@
+<div class="page">
+    <header class="topbar">
+      <div>
+        <h1>Projects</h1>
+        <p>Your workspace</p>
+      </div>
+  
+      <button class="ghost" (click)="logout()">Logout</button>
+    </header>
+  
+    <section class="card form-card">
+      <h2>{{ editingId ? 'Edit Project' : 'Create Project' }}</h2>
+  
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <div class="grid">
+          <div>
+            <label>Project Name</label>
+            <input type="text" formControlName="name" placeholder="Website Redesign" />
+          </div>
+  
+          <div>
+            <label>Description</label>
+            <input type="text" formControlName="description" placeholder="Optional description" />
+          </div>
+        </div>
+  
+        <div class="actions">
+          <button type="submit">{{ saving ? 'Saving...' : (editingId ? 'Update' : 'Create') }}</button>
+          <button type="button" class="ghost" (click)="startCreate()">Clear</button>
+        </div>
+      </form>
+  
+      <div class="error" *ngIf="error">{{ error }}</div>
+    </section>
+  
+    <section class="card table-card">
+      <div *ngIf="loading" class="empty">Loading projects...</div>
+  
+      <div *ngIf="!loading && projects.length === 0" class="empty">
+        No projects yet. Create your first one.
+      </div>
+  
+      <table *ngIf="!loading && projects.length > 0">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Description</th>
+        
+            <th></th>
+          </tr>
+        </thead>
+  
+        <tbody>
+          <tr *ngFor="let p of projects">
+            <td class="strong">{{ p.name }}</td>
+            <td>{{ p.description || '-' }}</td>
+           
+            <td class="row-actions">
+              <button class="link" (click)="openTasks(p.id)">Open</button>
+              <button class="link" (click)="editProject(p)">Edit</button>
+              <button class="danger" (click)="remove(p.id)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>

@@ -1,0 +1,62 @@
+<div class="auth-page login-page">
+  <h2 class="app-title">Tasks Manager</h2>
+  <h5 class="sub">manage all your tasks easliy</h5>
+    <div class="auth-card">
+      <h1>Register</h1>
+      <p>Create your account</p>
+  
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="name@example.com" />
+        <small *ngIf="form.get('email')?.touched && form.get('email')?.errors?.['required']">
+          Email is required
+        </small>
+        
+        <small *ngIf="form.get('email')?.errors?.['email']">
+          Invalid email format
+        </small>
+        
+        <small *ngIf="form.get('email')?.errors?.['pattern']">
+          Email must be like: example&#64;email.com
+        </small>
+  
+        <label>Password</label>
+        <input type="password" formControlName="password" placeholder="******" />
+  
+       
+        <small *ngIf="form.get('password')?.errors?.['required']">
+          Password is required
+        </small>
+        
+        <small *ngIf="form.get('password')?.errors?.['minlength']">
+          Minimum 6 characters
+        </small>
+        
+        <small *ngIf="form.get('password')?.errors?.['pattern']">
+          Password must contain:
+          • Uppercase letter  
+          • Lowercase letter  
+          • Number  
+          • Special character
+        </small>
+  
+        <div class="error" *ngIf="error">{{ error }}</div>
+        <label>Confirm Password</label>
+      <input type="password" formControlName="confirmPassword" placeholder="******" />
+
+      <small *ngIf="form.get('confirmPassword')?.touched && form.get('confirmPassword')?.invalid">
+  Confirmation required
+      </small>
+
+<small *ngIf="form.errors?.['mismatch'] && form.get('confirmPassword')?.touched">
+  Passwords do not match
+</small>
+  
+        <button type="submit" [disabled]="loading">
+          {{ loading ? 'Creating...' : 'Create account' }}
+        </button>
+      </form>
+  
+      <a routerLink="/login">Already have account?</a>
+    </div>
+  </div>

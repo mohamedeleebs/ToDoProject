@@ -1,0 +1,26 @@
+<div class="auth-page login-page">
+  <h2 class="app-title">Tasks Manager</h2>
+  <h5 class="sub">manage all your tasks easliy</h5>
+    <div class="auth-card">
+      <h1>Login</h1>
+      <p>Enter your account to continue</p>
+  
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="name@example.com" />
+        <small *ngIf="form.get('email')?.touched && form.get('email')?.invalid">Valid email required</small>
+  
+        <label>Password</label>
+        <input type="password" formControlName="password" placeholder="******" />
+        <small *ngIf="form.get('password')?.touched && form.get('password')?.invalid">Min 6 characters</small>
+  
+        <div class="error" *ngIf="error">{{ error }}</div>
+  
+        <button type="submit" [disabled]="loading">
+          {{ loading ? 'Logging in...' : 'Login' }}
+        </button>
+      </form>
+  
+      <a routerLink="/register">Create new account</a>
+    </div>
+  </div>
